@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloud Browser & Search Hub | المتصفح السحابي</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="browser-shell">
+    <!-- Top Tab Strip -->
+    <header class="tab-bar">
+      <div class="tabs-container" id="tabsContainer"></div>
+      <button class="new-tab-btn" id="newTabBtn" title="تبويب جديد / New Tab">+</button>
+      <div class="top-actions">
+        <span class="status-badge" id="connectionStatus" title="Server Health Status">
+          <span class="status-dot"></span>
+          <span id="statusText">متصل</span>
+        </span>
+        <button class="icon-btn" id="langToggleBtn" title="Switch Language / تغيير اللغة">EN</button>
+      </div>
+    </header>
+
+    <!-- Navigation & Unified Omnibox Bar -->
+    <nav class="nav-toolbar">
+      <div class="nav-controls">
+        <button class="icon-btn" id="backBtn" disabled title="رجوع / Back">◀</button>
+        <button class="icon-btn" id="forwardBtn" disabled title="تقدم / Forward">▶</button>
+        <button class="icon-btn" id="reloadBtn" title="تحديث / Reload">↻</button>
+        <button class="icon-btn" id="homeBtn" title="الرئيسية / Home">⌂</button>
+      </div>
+
+      <form class="omnibox-form" id="omniboxForm">
+        <span class="omnibox-icon" id="omniboxIcon">🔍</span>
+        <input
+          type="text"
+          id="omniboxInput"
+          class="omnibox-input"
+          placeholder="ابحث في الويب أو أدخل رابط موقع (مثال: wikipedia.org)..."
+          autocomplete="off"
+          spellcheck="false"
+        />
+        <button type="button" class="clear-btn hidden" id="clearInputBtn">✕</button>
+        <button type="submit" class="go-btn" id="goBtn">انطلق</button>
+      </form>
+
+      <div class="nav-extras">
+        <button class="icon-btn" id="bookmarkBtn" title="إضافة للمفضلة / Bookmark">☆</button>
+        <button class="icon-btn" id="openExternalBtn" title="فتح في متصفحك الأصلي / Open External" disabled>↗</button>
+        <button class="icon-btn" id="sidebarToggleBtn" title="المفضلة والسجل / Bookmarks & History">☰</button>
+      </div>
+    </nav>
+
+    <!-- Progress Bar -->
+    <div class="loading-bar-container">
+      <div class="loading-bar" id="loadingBar"></div>
+    </div>
+
+    <!-- Main Workspace -->
+    <div class="workspace">
+      <!-- Viewport Area -->
+      <main class="viewport" id="viewport">
+        <!-- Home View -->
+        <section class="view-pane home-view" id="homeView">
+          <div class="home-hero">
+            <div class="logo-badge">☁️ CloudBrowser</div>
+            <h1 id="heroTitle">المتصفح السحابي ومحرك البحث الذكي</h1>
+            <p id="heroSubtitle">تصفح المواقع عبر السيرفر بأمان أو ابحث فوراً دون مغادرة التطبيق</p>
+
+            <form class="hero-search-form" id="heroSearchForm">
+              <input
+                type="text"
+                id="heroSearchInput"
+                placeholder="اكتب عبارة للبحث أو رابط URL مباشر..."
+                autocomplete="off"
+              />
+              <button type="submit" id="heroSearchBtn">بحث / فتح</button>
+            </form>
+
+            <div class="quick-links" id="quickLinks"></div>
+          </div>
+        </section>
+
+        <!-- Search Results View -->
+        <section class="view-pane search-view hidden" id="searchView">
+          <div class="search-header">
+            <h2 id="searchSummary">نتائج البحث</h2>
+            <span class="provider-pill" id="searchProviderPill"></span>
+          </div>
+          <div class="search-results-list" id="searchResultsList"></div>
+        </section>
+
+        <!-- Proxied Web Page Iframe View -->
+        <section class="view-pane web-view hidden" id="webView">
+          <div class="proxy-banner">
+            <span id="proxyBannerText">عرض عبر الوكيل السحابي (Cloud Proxy)</span>
+            <a id="directFallbackLink" href="#" target="_blank" rel="noopener noreferrer">
+              فتح الرابط الأصلي مباشرة ↗
+            </a>
+          </div>
+          <iframe
+            id="webFrame"
+            sandbox="allow-forms allow-scripts allow-same-origin allow-popups"
+            referrerpolicy="no-referrer"
+          ></iframe>
+        </section>
+      </main>
+
+      <!-- Collapsible Drawer for Bookmarks & History -->
+      <aside class="drawer hidden" id="drawer">
+        <div class="drawer-tabs">
+          <button class="drawer-tab active" data-panel="bookmarks" id="tabBookmarksBtn">الإشارات المرجعية</button>
+          <button class="drawer-tab" data-panel="history" id="tabHistoryBtn">سجل التصفح</button>
+        </div>
+
+        <div class="drawer-content" id="bookmarksPanel">
+          <div class="drawer-list" id="bookmarksList"></div>
+        </div>
+
+        <div class="drawer-content hidden" id="historyPanel">
+          <div class="drawer-actions">
+            <button class="danger-sm-btn" id="clearHistoryBtn">مسح السجل</button>
+          </div>
+          <div class="drawer-list" id="historyList"></div>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

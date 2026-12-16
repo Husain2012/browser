@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cloud-browser-search-hub
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SERPER_API_KEY
+        sync: false
+      - key: BRAVE_SEARCH_API_KEY
+        sync: false
+      - key: SEARXNG_INSTANCE_URL
+        sync: false
